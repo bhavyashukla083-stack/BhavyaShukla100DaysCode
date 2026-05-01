@@ -1,16 +1,29 @@
-// Write a program to swap two numbers without using a third variable.
-
 #include <stdio.h>
 
-int main() {
-  // a and b are variable
-    int a, b;
-    printf("Enter two numbers: ");
-    scanf("%d%d",&a,&b);
-    a = a + b;
-    b = a - b;
-    a = a - b;
-      printf("%d%d",a,b);  
-     return 0;
+int main(){
+    int n;
+    printf("Enter length of array: \n");
+    scanf("%d", &n);
+
+    int arr[n];
+    
+    printf("Enter array elements: \n");
+    for (int i = 0; i < n; i++){
+        scanf("%d", &arr[i]);
     }
 
+    int left = 0, right = n - 1;
+    while (left < right){
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++;
+        right--;
+    }
+
+    
+    for (int i = 0; i < n; i++){
+        printf("%d ", arr[i]);
+    }
+
+}

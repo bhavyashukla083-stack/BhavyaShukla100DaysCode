@@ -1,34 +1,50 @@
-// Write a program to check if a number is a strong number    
 #include <stdio.h>
+#include <stdlib.h>
 
-// Function to calculate factorial of a digit
-int factorial(int n) {
-    int fact = 1, i;
-    for(i = 1; i <= n; i++) {
-        fact *= i;
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+int main()
+{
+    int n, i, count = 0;
+    struct node *head = NULL, *temp = NULL, *newnode = NULL;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        newnode = (struct node*)malloc(sizeof(struct node));
+        printf("Enter data: ");
+        scanf("%d", &newnode->data);
+        newnode->next = NULL;
+
+        if(head == NULL)
+        {
+            head = newnode;
+            temp = newnode;
+        }
+        else
+        {
+            temp->next = newnode;
+            temp = newnode;
+        }
     }
-    return fact;
-}
 
-int main() {
-    int num, temp, digit, sum = 0;
+    printf("Linked List: ");
+    temp = head;
 
-    // Input number
-    scanf("%d", &num);
-    temp = num;
-
-    // Calculate sum of factorial of digits
-    while(temp > 0) {
-        digit = temp % 10;
-        sum += factorial(digit);
-        temp /= 10;
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        count++;
+        temp = temp->next;
     }
 
-    // Check if sum equals original number
-    if(sum == num)
-        printf("Strong number");
-    else
-        printf("Not strong number");
+    printf("\nTotal Nodes: %d", count);
 
     return 0;
 }

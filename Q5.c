@@ -1,15 +1,37 @@
-//  Write a program to convert temperature from Celsius to Fahrenheit.
+#include <stdio.h>
 
-#include<stdio.h>
-int main()
-{
-    float Celsius , Fahrenheit, Temp;
-    Fahrenheit = 9/5*(Celsius)+32;
-    printf("Enter the value of Celsius is:");
-    scanf("%d",&Celsius);
+int main(){
+    int n, k;
+    int comp = 0;
+    int found = -1;
 
-    printf("%f",Fahrenheit);
+    printf("Enter array size: \n");
+    scanf("%d", &n);
 
-    return 0;
+    int arr[n];
 
+    printf("Enter array elements: \n");
+    for (int i = 0; i < n; i++){
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter key: \n");
+    scanf("%d", &k);
+
+    for (int i = 0; i < n; i++){
+        comp++;
+        if (arr[i] == k){
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1){
+        printf("Found at index %d.\n", found);
+    }
+    else{
+        printf("Not found.\n");
+    }
+
+    printf("Comparisons: %d\n", comp);
 }

@@ -1,24 +1,50 @@
-//Write a program to print the following pattern:
-/*5
-45
-345
-2345
-12345*/
-
 #include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* prev;
+    struct Node* next;
+};
+
+struct Node* insertEnd(struct Node* head, int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+
+    if (head == NULL)
+        return newNode;
+
+    struct Node* temp = head;
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+    newNode->prev = temp;
+
+    return head;
+}
+
+void display(struct Node* head) {
+    struct Node* temp = head;
+    while (temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+}
 
 int main() {
-    int n = 5;  // number of rows
-    for (int i = 1; i <= n; i++) {
-        // print spaces
-        for (int j = 1; j <= n - i; j++) {
-            printf(" ");
-        }
-        // print numbers
-        for (int j = n - i + 1; j <= n; j++) {
-            printf("%d", j);
-        }
-        printf("\n");
+    int n, val;
+    struct Node* head = NULL;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &val);
+        head = insertEnd(head, val);
     }
-    return 0;
+
+    display(head);
 }

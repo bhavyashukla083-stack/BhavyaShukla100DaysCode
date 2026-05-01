@@ -1,26 +1,23 @@
-//  Write a program to classify a triangle as Equilateral, Isosceles, or Scalene based on its side lengths.
-
 #include <stdio.h>
+#include <string.h>
 
 int main() {
-    int a, b, c;
+    char s[100];
+    printf("Enter a string: \n");
+    scanf("%s", s);
 
-    // Input sides of the triangle
-    printf("Enter three sides of the triangle: ");
-    scanf("%d %d %d", &a, &b, &c);
+    int left = 0;
+    int right = strlen(s) - 1;
 
-    // Check for Equilateral
-    if (a == b && b == c) {
-        printf("Equilateral\n");
-    }
-    // Check for Isosceles
-    else if (a == b || b == c || a == c) {
-        printf("Isosceles\n");
-    }
-    // Otherwise, it is Scalene
-    else {
-        printf("Scalene\n");
+    while (left < right) {
+        if (s[left] != s[right]) {
+            printf("NO");
+            return 0;
+        }
+        left++;
+        right--;
     }
 
+    printf("YES");
     return 0;
 }

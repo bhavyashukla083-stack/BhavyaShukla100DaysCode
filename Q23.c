@@ -1,27 +1,33 @@
-// Write a program to calculate library fine based on late days as follows: 
-
 #include <stdio.h>
 
 int main() {
-    int days, fine;
-    printf("Enter the no of days");
-    scanf("%d", &days);
+    int m, n;
+    printf("Enter matrix size: \n");
+    scanf("%d %d", &m, &n);
 
-    if (days <= 5) {
-        fine = days * 2;
-        printf("Fine %d\n", fine);
-    }
-    else if (days >6 && days <=10) {
-        fine = (5 * 2) + (days) * 4;
-        printf("Fine %d\n", fine);
-    }
-    else if (days >= 11 && days <=30) {
-        fine = (5 * 2) + (5 * 4) + (days)* 6;
-        printf("Fine %d\n", fine);
-    }
-    else {
-        printf("Membership Cancelled\n");
+    int matrix[m][n];
+
+    printf("Enter matrix elements: \n");
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
     }
 
+    if (m != n) {
+        printf("Not a Symmetric Matrix");
+        return 0;
+    }
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (matrix[i][j] != matrix[j][i]) {
+                printf("Not a Symmetric Matrix");
+                return 0;
+            }
+        }
+    }
+
+    printf("Symmetric Matrix");
     return 0;
 }

@@ -1,23 +1,51 @@
-// Write a program to calculate simple and compound interest for given principal,rate and time
-#include<stdio.h>
-int main()
-{
-int si, pri , rate, time ;
-/*si represents Simple Interest 
-pri represents Principal */
+#include <stdio.h>
 
-printf("Enter value of pri");
-scanf("%d",&pri);
+int main() {
+    int p, q;
 
-printf("Enter value of rate");
-scanf("%d",&rate);
+    printf("Enter number of entries in server log 1:\n");
+    scanf("%d", &p);
 
-printf("Enter value of time");
-scanf("%d",&time);
+    int A[p];
 
-si = (pri*rate*time)/100;
+    printf("Enter arrival times for server log 1:\n");
+    for (int i = 0; i < p; i++) {
+        scanf("%d", &A[i]);
+    }
 
-printf("%d",si);
+    printf("Enter number of entries in server log 2:\n");
+    scanf("%d", &q);
 
-return 0;
+    int B[q];
+
+    printf("Enter arrival times for server log 2:\n");
+    for (int i = 0; i < q; i++) {
+        scanf("%d", &B[i]);
+    }
+
+    int i = 0, j = 0;
+
+    printf("Merged arrival log:\n");
+
+    while (i < p && j < q) {
+        if (A[i] <= B[j]) {
+            printf("%d ", A[i]);
+            i++;
+        } else {
+            printf("%d ", B[j]);
+            j++;
+        }
+    }
+
+    while (i < p) {
+        printf("%d ", A[i]);
+        i++;
+    }
+
+    while (j < q) {
+        printf("%d ", B[j]);
+        j++;
+    }
+
+    return 0;
 }

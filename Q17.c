@@ -1,28 +1,16 @@
-#include<stdio.h>
-#include<math.h>
-int main(){
-    int a,b,c,d;
-    // a,b,c,d are variable and 'd' represents as discriminant
-    printf("Enter the value of a:");
-    scanf("%d",&a);
-    printf("Enter the value of b:");
-    scanf("%d",&b);
-    printf("Enter the value of c:");
-    scanf("%d",&c);
+#include <stdio.h>
+#include <string.h>
 
-    d = pow(b,2) - 4*a*c;
-    printf("%d\n",d);
+int main() {
+    char s[100];
+    printf("Enter a string: \n");
+    scanf("%s", s);
 
-    if(d>0){
-        printf("Real and Unequal Roots ");
-               
-    } 
-    else if(d<0){
-                printf("No Real Roots");
-               }
- 
-                      else{
-                        printf("Equal Roots And Real");
-                      }
+    int n = strlen(s);
+
+    for (int i = n - 1; i >= 0; i--) {
+        printf("%c", s[i]);
+    }
+
     return 0;
 }

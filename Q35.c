@@ -1,17 +1,33 @@
-//Write a program to print all factors of a given number.
 #include <stdio.h>
 
 int main() {
-    int num, i;
+    int n;
 
-    // Input number
-    scanf("%d", &num);
+    printf("Enter size of array: ");
+    scanf("%d", &n);
 
-    // Print all factors
-    for (i = 1; i <= num; i++) {
-        if (num % i == 0) {
-            printf("%d ", i);
-        }
+    int arr[n];
+
+    printf("Enter %d elements:\n", n);
+    for(int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int k;
+    printf("Enter value of k: ");
+    scanf("%d", &k);
+
+    k = k % n;  
+
+    int temp[n];
+
+    for(int i = 0; i < n; i++) {
+        temp[(i + k) % n] = arr[i];
+    }
+
+    printf("Rotated array:\n");
+    for(int i = 0; i < n; i++) {
+        printf("%d ", temp[i]);
     }
 
     return 0;

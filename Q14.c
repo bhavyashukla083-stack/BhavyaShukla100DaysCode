@@ -1,19 +1,22 @@
-// Write a program to input a character and check whether it is a vowel or consonant using if-else
-#include<stdio.h>
-int main()
-{ 
-  char alphabet;
+#include <stdio.h>
 
-  printf("Enter the alphabet");
-  scanf("%c",&alphabet);
+int fib(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
 
-  if(alphabet=='a' || alphabet=='e' || alphabet=='i' || alphabet=='o'|| alphabet=='u' ||alphabet=='A'|| alphabet=='E'|| alphabet=='I' || alphabet=='O' || alphabet=='U' ){
-      printf("Vowel");
+    int a = 0, b = 1, c;
+    for (int i = 2; i <= n; i++) {
+        c = a + b;
+        a = b;
+        b = c;
     }
-  
-  else{
-    printf("Consonant");
-  }
-return 0;
+    return b;
 }
-    
+
+int main() {
+    int n;
+    printf("Enter the value of n: \n");
+    scanf("%d", &n);
+    printf("%d", fib(n));
+    return 0;
+}

@@ -1,16 +1,25 @@
-Q29: Write a program to calculate the factorial of a number.
+#include <stdio.h>
 
-#include<stdio.h>
-int main(){
-    int i,n,fact;
+int main() {
+    int m, n;
+    printf("Enter matrix size: \n");
+    scanf("%d %d", &m, &n);
 
-     printf("Enter n");
-     scanf("%d",&n);
+    int matrix[m][n];
+    int sum = 0;
 
-    for(i=0; i<=n; i++){
- 
-        fact = i*fact + fact;
+    printf("Enter matrix elements: \n");
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
 
-    } printf("%d",fact);
+    for (int i = 0; i < m && i < n; i++) {
+        sum += matrix[i][i];
+    }
+
+    printf("%d", sum);
+
     return 0;
-} 
+}

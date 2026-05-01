@@ -1,26 +1,29 @@
-//Write a program to find the product of odd digits of a number.
 #include <stdio.h>
 
 int main() {
-    int num, digit, product = 1, hasOdd = 0;
+    int n;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-    // Input number
-    scanf("%d", &num);
-
-    // Loop to check each digit
-    while (num > 0) {
-        digit = num % 10;          // extract last digit
-        if (digit % 2 != 0) {      // check if odd
-            product *= digit;      // multiply odd digit
-            hasOdd = 1;            // mark that odd digit exists
-        }
-        num = num / 10;            // remove last digit
+    int arr[n];
+    printf("Enter the elements:\n");
+    for(int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
     }
 
-    if (hasOdd)
-        printf("Product of odd digits = %d", product);
-    else
-        printf("No odd digits");
+    int count = 0;
+
+    for(int i = 0; i < n; i++) {
+        int sum = 0;
+        for(int j = i; j < n; j++) {
+            sum += arr[j];
+            if(sum == 0) {
+                count++;
+            }
+        }
+    }
+
+    printf("Number of subarrays with sum zero: %d", count);
 
     return 0;
 }

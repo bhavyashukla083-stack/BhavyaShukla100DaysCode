@@ -1,18 +1,31 @@
-// Write a program to swap two numbers using a third variable.
-
 #include <stdio.h>
 
-int main() {
-  // rev represents reverse
-    int num1, num2, rev;
-     printf("Enter first number: ");
-    scanf("%d", &num1);
-    printf("Enter second number: ");
-    scanf("%d", &num2);
-     rev = num1;
-     num1 = num2;
-     num2 = rev;
-      printf(" %d", num1);
-    printf(" %d", num2);
-     return 0;
+int missingNum(int *arr, int size) {
+    long long n = size + 1;
+    long long expectedSum = n * (n+1) / 2;
+    long long actualSum = 0;
+    
+    for (int i = 0; i < size; i++){
+        actualSum += arr[i];
+    }
+    
+    return expectedSum - actualSum;
+    
+}
+
+int main(){
+    int n;
+    printf("Enter total numbers: \n");
+    scanf("%d", &n);
+
+    int arr[n - 1];
+
+    printf("Enter array elements: \n");
+    for (int i = 0; i < n - 1; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    int missing = missingNum(arr, n - 1);
+
+    printf("Missing Number: %d", missing);
 }

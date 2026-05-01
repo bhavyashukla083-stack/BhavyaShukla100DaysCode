@@ -1,24 +1,16 @@
-// Write a program to input a character and check whether it is an uppercase alphabet, lowercase alphabet, digit, or special character.
-#include<stdio.h>
-int main()
-{
-    char ch;
-    // ch represents character
-printf("Enter the Character:");
-scanf("%c",&ch);
+#include <stdio.h>
 
-if(ch>='A' && ch<= 'Z'){
-    printf("Uppercase Alphabet\n");}
-          else if(ch>='a' && ch<= 'z'){
-            printf("Lowercase Alphabet\n");
-          }       else if(ch>='0' && ch<='9'){
-            printf("Digit\n");
-          }        
-          else{
-            printf("Special Character");
-          }
-return 0;
+int power(int a, int b){
+    if (b == 0){
+        return 1;
+    }
+    return a*power(a, b-1);
+}
 
+int main(){
+    int a,b;
+    printf("Enter the value of a and b: \n");
+    scanf("%d %d", &a, &b);
 
-
+    printf("%d", power(a,b));
 }

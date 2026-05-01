@@ -1,38 +1,46 @@
-//  Write a program to implement a basic calculator using switch-case for +, -, *, %, /.
-
 #include <stdio.h>
 
 int main() {
-    int a, b;
-    char op;
+    int r, c;
 
-    // Enter  two numbers and operator
-    printf("Enter two numbers and operater");
-    scanf("%d %d %c", &a, &b, &op);
-        switch (op) {
-        case '+':
-            printf("%d\n", a + b);
-            break;
-        case '-':
-            printf("%d\n", a - b);
-            break;
-        case '*':
-            printf("%d\n", a * b);
-            break;
-        case '/':
-            if (b != 0)
-                printf("%d\n", a % b);
-            else
-                printf("Error: Division by zero\n");
-            break;
-        case '%':
-            if (b != 0)
-                printf("%d\n", a / b);
-            else
-                printf("Error: Modulo by zero\n");
-            break;
-        default:
-            printf("Invalid operator\n");
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    int matrix[r][c];
+
+    printf("Enter matrix elements:\n");
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    int top = 0, bottom = r - 1;
+    int left = 0, right = c - 1;
+
+    printf("Spiral order: ");
+
+    while (top <= bottom && left <= right) {
+
+        for (int i = left; i <= right; i++)
+            printf("%d ", matrix[top][i]);
+        top++;
+
+        for (int i = top; i <= bottom; i++)
+            printf("%d ", matrix[i][right]);
+        right--;
+
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--)
+                printf("%d ", matrix[bottom][i]);
+            bottom--;
+        }
+
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--)
+                printf("%d ", matrix[i][left]);
+            left++;
+        }
     }
 
     return 0;

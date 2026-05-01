@@ -1,29 +1,52 @@
 #include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int coeff;
+    int exp;
+    struct Node* next;
+};
 
 int main() {
-    int n, i;
-    int even = 0, odd = 0;
-
-    // Input size of array
+    int n;
+    printf("Enter number of terms: ");
     scanf("%d", &n);
 
-    int arr[n];
+    struct Node *head = NULL, *temp = NULL, *newNode;
 
-    // Input elements of array
-    for(i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
+    for (int i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        printf("Enter coefficient and exponent: ");
+        scanf("%d %d", &newNode->coeff, &newNode->exp);
+
+        newNode->next = NULL;
+
+        if (head == NULL) {
+            head = newNode;
+            temp = newNode;
+        } else {
+            temp->next = newNode;
+            temp = newNode;
+        }
     }
 
-    // Count even and odd numbers
-    for(i = 0; i < n; i++) {
-        if(arr[i] % 2 == 0)
-            even++;
+    printf("Polynomial: ");
+
+    temp = head;
+    while (temp != NULL) {
+        if (temp->exp == 0)
+            printf("%d", temp->coeff);
+        else if (temp->exp == 1)
+            printf("%dx", temp->coeff);
         else
-            odd++;
-    }
+            printf("%dx^%d", temp->coeff, temp->exp);
 
-    // Output result
-    printf("Even=%d, Odd=%d", even, odd);
+        if (temp->next != NULL)
+            printf(" + ");
+
+        temp = temp->next;
+    }
 
     return 0;
 }

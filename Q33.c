@@ -1,41 +1,31 @@
-//Write a program to check if a number is an Armstrong number.
 #include <stdio.h>
 
 int main() {
-    int num, original, remainder, n = 0;
-    int result = 0, power, i;
+    int n;
 
-    // Input number
-    scanf("%d", &num);
-    original = num;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-    // Step 1: Count number of digits
-    int temp = num;
-    while (temp > 0) {
-        n++;
-        temp = temp / 10;
+    int arr[n];
+
+    printf("Enter %d integers: ", n);
+    for(int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
     }
 
-    // Step 2: Compute sum of digits^n
-    temp = num;
-    while (temp > 0) {
-        remainder = temp % 10;
+    int max = arr[0];
+    int min = arr[0];
 
-        // compute remainder^n using loop (no pow function)
-        power = 1;
-        for (i = 0; i < n; i++) {
-            power *= remainder;
-        }
+    for(int i = 1; i < n; i++) {
+        if(arr[i] > max)
+            max = arr[i];
 
-        result += power;
-        temp = temp / 10;
+        if(arr[i] < min)
+            min = arr[i];
     }
 
-    // Step 3: Check Armstrong condition
-    if (result == original)
-        printf("Armstrong Number");
-    else
-        printf("Not Armstrong Number");
+    printf("Max: %d\n", max);
+    printf("Min: %d", min);
 
     return 0;
 }

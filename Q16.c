@@ -1,20 +1,21 @@
-// Write a program to input three numbers and find the largest among them using if-else.
-#include<stdio.h>
-int main()
-{
-    int a,b,c;
-    printf("enter value of a,b,c");
-    scanf("%d%d%d,",&a, &b, &c);
-    
+#include <stdio.h>
+#include <stdbool.h>
 
-    if (a>b&&a>c){
-        printf("a is greater : %d",a);
-    }
-    else if(b>a&&b>c){
-        printf("b is greater",b);
-    }
-    else{
-        printf("c is greater");
-    }
+bool isPowerOfTwo(int n) {
+    if (n <= 0)
+        return false;
+    return (n & (n - 1)) == 0;
+}
+
+int main() {
+    int n;
+    printf("Enter a number: \n");
+    scanf("%d", &n);
+
+    if (isPowerOfTwo(n))
+        printf("true");
+    else
+        printf("false");
+
     return 0;
 }

@@ -1,29 +1,51 @@
-//Write a program to swap the first and last digit of a number.
 #include <stdio.h>
-#include <math.h>
+#include <stdlib.h>
 
-int main() {
-    int num, first, last, digits, temp, result;
+struct Node
+{
+    int data;
+    struct Node *next;
+};
 
-    // Input number
-    scanf("%d", &num);
+int main()
+{
+    int n, value;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
 
-    // Store original number
-    temp = num;
+    struct Node *head = NULL, *temp = NULL, *newNode = NULL;
 
-    // Find last digit
-    last = num % 10;
+    printf("Enter %d elements:\n", n);
 
-    // Find number of digits - 1
-    digits = (int)log10(num);
+    for(int i = 0; i < n; i++)
+    {
+        scanf("%d", &value);
 
-    // Find first digit
-    first = num / (int)pow(10, digits);
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+        newNode->data = value;
+        newNode->next = NULL;
 
-    // Swap first and last
-    result = last * (int)pow(10, digits) + (num % (int)pow(10, digits) - last) + first;
+        if(head == NULL)
+        {
+            head = newNode;
+            temp = newNode;
+        }
+        else
+        {
+            temp->next = newNode;
+            temp = newNode;
+        }
+    }
 
-    printf("%d", result);
+    printf("Linked List elements are:\n");
+
+    temp = head;
+
+    while(temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
 
     return 0;
 }

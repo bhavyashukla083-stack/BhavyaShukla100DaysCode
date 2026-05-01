@@ -1,20 +1,39 @@
-// Write a program to calculate the area and circumference of a circle given its radius.
+#include <stdio.h>
 
-#include<stdio.h>
-int main()
-{ int r , b ;
-    // r is radius of circle
-    printf("Enter the value of r:");
-    scanf("%d", &r);
+int maxProfit(int* prices, int pricesSize) {
+    int minPrice = prices[0];
+    int maxProfit = 0;
 
-    float area=  3.14*(r*r);
-    float perimeter = 2*(3.14*r);
+    for (int i = 1; i < pricesSize; i++) {
+        if (prices[i] < minPrice) {
+            minPrice = prices[i];
+        } else if (prices[i] - minPrice > maxProfit) {
+            maxProfit = prices[i] - minPrice;
+        }
+    }
 
-    printf("Area is :%f\n",area);
-    printf("Perimeter is :%f",perimeter);
-    
-    return 0;
-
-
+    return maxProfit;
 }
 
+int main() {
+    int n;
+
+    printf("Enter number of days:\n");
+    scanf("%d", &n);
+
+    if (n <= 1) {
+        printf("0\n");
+        return 0;
+    }
+
+    int prices[n];
+    printf("Enter stock prices:\n");
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &prices[i]);
+    }
+
+    int profit = maxProfit(prices, n);
+    printf("Maximum Profit: %d\n", profit);
+
+    return 0;
+}
